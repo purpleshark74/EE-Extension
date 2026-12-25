@@ -17,18 +17,28 @@ pipeline on 2 people with editor-adjusted exposure. This project asks:
 | Only checked whether the right person was recognised | Also tests impostors: does bad lighting make false accepts more likely? |
 | Detection and recognition failures mixed together | Logged separately |
 
-## Setup (macOS)
+## Setup (Windows)
 
-```bash
-cd face-lighting-robustness
-python3.11 -m venv .venv          # 3.11 or 3.12; TensorFlow may lag behind the newest Python
-source .venv/bin/activate
-pip install -r requirements.txt
+Run these in PowerShell, from the project folder:
+
+```powershell
+py -3.12 -m venv .venv            # 3.11 or 3.12; TensorFlow may lag behind the newest Python
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
+
+- **No `py` command, or no Python 3.12?** With Miniconda or Anaconda, open the Anaconda
+  Prompt and use this in place of the first two lines:
+  `conda create -n face-lighting python=3.12`, then `conda activate face-lighting`.
+- **"Running scripts is disabled on this system"?** Run
+  `Set-ExecutionPolicy -Scope Process RemoteSigned`, then activate again.
+  This only affects the current PowerShell window.
+- **GPU:** TensorFlow 2.11 and later runs on the CPU only on native Windows.
+  Using an NVIDIA GPU needs WSL2. The sanity check is small enough for a CPU.
 
 ## Step 1: sanity check
 
-```bash
+```powershell
 python sanity_check.py
 ```
 
